@@ -13,13 +13,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=c2b9370e6f">
+  <link rel="stylesheet" href="assets/css/site.css?v=e022f14060">
 </head>
 <body>
   <header class="nav">
     <a class="brand" href="#top" aria-label="Home"><span class="brand-mark">RS</span><span class="brand-name">Razvan Stancu</span></a>
     <nav>
       <a href="#about">About</a>
+      <a href="#professional">Professional</a>
       <a href="#games">Games</a>
       <a href="#architecture">Architecture</a>
       <a href="#works">Other Works</a>
@@ -52,24 +53,84 @@
 
     <section id="about" class="section">
       <h2 class="section-title"><span class="pixel-num">01</span> About</h2>
+      <p class="section-lead">I've been building games and game technology professionally since 2010: from porting J2ME and BREW games at Namco Bandai, through a cross-platform C++ game engine and LEGO's 3D building instructions, to live mobile games at Playtika today. Most of my work is in Unity and C#, on top of a C++ background in engines and rendering.</p>
       <div class="about-grid">
         <article class="tile">
           <h3>Mobile games</h3>
-          <p>Games for phones: TwisTime, shipped in 2012, and today Dachshund Dash, an endless runner that plays on Android and in the browser.</p>
+          <p>Features, bug fixes and production support for live games: WSOP and Pirate Kings at Playtika, and Disney Solitaire before its launch at SuperPlay. Earlier, at App Mobile Studio in 2012, I developed TwisTime, a match-3 game for iOS that was live on the App Store for a year.</p>
         </article>
         <article class="tile">
-          <h3>Game engines</h3>
-          <p>Deep work inside the engine: tooling, procedural content, physics, animation systems and build pipelines, mostly in Unity and C#.</p>
+          <h3>Engines and rendering</h3>
+          <p>A Unity-like cross-platform 2D engine in C++, with its editor and IDE; engine features for a AAA game in CryEngine; architecture, rendering and optimization for LEGO's 3D building instructions.</p>
         </article>
         <article class="tile">
-          <h3>Game jams</h3>
-          <p>Grand prize at the Ubisoft Bucharest Game Jam 2014 with <em>Bipolar Bear</em>, a platformer made in 27 hours by a team of three, where I was the programmer.</p>
+          <h3>Image processing</h3>
+          <p>Real-time GPU algorithms on Android phones: stereo depth maps and lens debris detection. Also part of the team behind a CNN-based image retrieval system.</p>
+        </article>
+        <article class="tile">
+          <h3>Tools and teams</h3>
+          <p>Automated build pipelines (TeamCity, AWS, App Center, TestFlight), SDK and native plugin integrations, and years of running the Unity technical interviews, training and mentoring new colleagues.</p>
+        </article>
+      </div>
+
+      <h3 class="group-title">Career</h3>
+      <ol class="timeline">
+        <li><span class="when">2022 – now</span><div><strong>Playtika</strong> · Unity 3D Developer<span class="what">WSOP, Pirate Kings, Best Fiends Stars (2022 – 2024 and since 2025)</span></div></li>
+        <li><span class="when">2024</span><div><strong>SuperPlay</strong> · Unity 3D Developer<span class="what">Disney Solitaire before launch, build pipeline, analytics SDKs</span></div></li>
+        <li><span class="when">2016 – 2022</span><div><strong>Arnia Software</strong> · C++ / Unity 3D Developer<span class="what">LEGO apps, a 3D construction design tool, computer vision on Android</span></div></li>
+        <li><span class="when">2016</span><div><strong>Big Blue Studios</strong> · C++ Game / Engine Developer<span class="what">Engine features in CryEngine, research for an Unreal Engine game</span></div></li>
+        <li><span class="when">2012 – 2016</span><div><strong>Arnia Software</strong> · C++ Game / Platform Developer<span class="what">Cross-platform 2D game engine and IDE, image retrieval, stereo vision</span></div></li>
+        <li><span class="when">2012</span><div><strong>App Mobile Studio</strong> · Unity3D Game Developer<span class="what">TwisTime for iOS, the studio's development pipeline</span></div></li>
+        <li><span class="when">2010 – 2012</span><div><strong>Namco Bandai Networks Romania</strong> · Java / C++ Mobile Game Developer<span class="what">Porting, localization and new features for J2ME / BREW games</span></div></li>
+        <li class="edu"><span class="when">2006 – 2012</span><div><strong>University of Bucharest</strong> · Mathematics and Computer Science<span class="what">Bachelor's degree (2009) and Master's degree (2012)</span></div></li>
+      </ol>
+    </section>
+
+    <section id="professional" class="section">
+      <h2 class="section-title"><span class="pixel-num">02</span> Professional Work</h2>
+      <p class="section-lead">Games and apps I've worked on as part of studio teams. Names and logos belong to their owners.</p>
+      <div class="pro-grid">
+        <article class="pro tile">
+          <img src="assets/img/work/wsop.png" alt="WSOP Poker icon" width="72" height="72" loading="lazy">
+          <div>
+            <h3>WSOP Poker</h3>
+            <p class="meta">Playtika · 2022 – now</p>
+            <p>Texas Hold'em with the official World Series of Poker brand. Features, bug fixes and production support; integration and early adoption of internal and third-party frameworks, tools and native plugins.</p>
+            <a class="btn small" href="https://play.google.com/store/apps/details?id=com.playtika.wsop.gp" target="_blank" rel="noopener">Google Play</a>
+          </div>
+        </article>
+        <article class="pro tile">
+          <img src="assets/img/work/pirate-kings.png" alt="Pirate Kings icon" width="72" height="72" loading="lazy">
+          <div>
+            <h3>Pirate Kings</h3>
+            <p class="meta">Playtika · 2022 – now</p>
+            <p>Casual pirate adventure: spin, raid and build your islands. Features, bug fixes and production support, plus research on optimization, security and data storage.</p>
+            <a class="btn small" href="https://play.google.com/store/apps/details?id=com.jellybtn.cashkingmobile" target="_blank" rel="noopener">Google Play</a>
+          </div>
+        </article>
+        <article class="pro tile">
+          <img src="assets/img/work/disney-solitaire.png" alt="Disney Solitaire icon" width="72" height="72" loading="lazy">
+          <div>
+            <h3>Disney Solitaire</h3>
+            <p class="meta">SuperPlay · 2024</p>
+            <p>Solitaire with Disney and Pixar worlds. Features and bug fixes while the game was still unreleased, an automated build pipeline (TeamCity + AWS, App Center, TestFlight on Windows and Mac) and analytics SDKs.</p>
+            <a class="btn small" href="https://play.google.com/store/apps/details?id=com.superplaystudios.disneysolitairedreams" target="_blank" rel="noopener">Google Play</a>
+          </div>
+        </article>
+        <article class="pro tile">
+          <img src="assets/img/work/lego-builder.png" alt="LEGO Builder icon" width="72" height="72" loading="lazy">
+          <div>
+            <h3>LEGO® Builder: 3D Instructions</h3>
+            <p class="meta">Arnia Software, for LEGO · 2016 – 2022</p>
+            <p>LEGO's official building instructions app, with sets you can turn and zoom in 3D. My main project at Arnia: architecture, rendering and optimization, alongside other Unity apps and internal tools for LEGO.</p>
+            <a class="btn small" href="https://play.google.com/store/apps/details?id=com.lego.legobuildinginstructions" target="_blank" rel="noopener">Google Play</a>
+          </div>
         </article>
       </div>
     </section>
 
     <section id="games" class="section">
-      <h2 class="section-title"><span class="pixel-num">02</span> Games and Prototypes</h2>
+      <h2 class="section-title"><span class="pixel-num">03</span> Personal Games and Prototypes</h2>
       <p class="section-lead">The smaller ones play right here in the browser (best on a computer with a keyboard; the first load downloads the game). The big ones are shown in videos.</p>
       <h3 class="group-title">Games</h3>
       <div class="games" id="game-list"></div>
@@ -78,7 +139,7 @@
     </section>
 
     <section id="architecture" class="section">
-      <h2 class="section-title"><span class="pixel-num">03</span> Architecture</h2>
+      <h2 class="section-title"><span class="pixel-num">04</span> Architecture</h2>
       <p class="section-lead">The systems behind the games, and the house: three things I designed and run end to end.</p>
 
       <article class="system tile" id="arch-lagp">
@@ -170,19 +231,19 @@
     </section>
 
     <section id="works" class="section">
-      <h2 class="section-title"><span class="pixel-num">04</span> Other Works</h2>
+      <h2 class="section-title"><span class="pixel-num">05</span> Other Works</h2>
       <p class="section-lead">Work outside games: older projects brought back to run in the browser, and newer apps.</p>
       <div class="games" id="work-list"></div>
     </section>
 
     <section id="code" class="section">
-      <h2 class="section-title"><span class="pixel-num">05</span> Code</h2>
+      <h2 class="section-title"><span class="pixel-num">06</span> Code</h2>
       <p class="section-lead">Public repositories on <a href="https://github.com/razvanstancu13" target="_blank" rel="noopener">GitHub</a>, newest first.</p>
       <div class="repos" id="repo-list"></div>
     </section>
 
     <section id="resume" class="section">
-      <h2 class="section-title"><span class="pixel-num">06</span> Resume</h2>
+      <h2 class="section-title"><span class="pixel-num">07</span> Resume</h2>
       <div class="resume tile">
         <div>
           <h3>Experience, skills and education</h3>
@@ -199,6 +260,6 @@
     <span class="hint" title="↑ ↑ ↓ ↓ ← → ← → B A">PRESS START</span>
   </footer>
 
-  <script src="assets/js/site.js?v=f78b9f7a16"></script>
+  <script src="assets/js/site.js?v=8a7e084497"></script>
 </body>
 </html>

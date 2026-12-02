@@ -65,7 +65,7 @@ const GAMES = [
   },
   {
     slug: "twis-time", title: "TwisTime", year: "2012",
-    text: "A mobile game from 2012, restored to run on today's Unity.",
+    text: "A match-3 game for iOS that I developed professionally at App Mobile Studio in 2012, where it was live on the App Store for a year. Restored to run on today's Unity.",
     tags: ["Unity", "Mobile", "Touch"],
     controls: "<b>Mouse / touch</b>",
     image: "assets/img/games/twis-time.jpg", repo: "twis-time", video: "",
