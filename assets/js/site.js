@@ -14,7 +14,7 @@ const GAMES = [
   },
   {
     slug: "the-stillness", title: "The Stillness", year: "In development",
-    text: "Isometric survival-horror in a northern forest: a grieving man, his late wife's dog and a village that keeps a secret. Fishing, farming and foraging by day; dread by night. Drawn in a hand-made pencil style, and it never confirms what is real.",
+    text: "Survival-horror in a northern forest: a grieving man, his late wife's dog and a village that keeps a secret. Fishing, farming and foraging by day; dread by night. Drawn in a hand-made pencil style, and it never confirms what is real.",
     tags: ["Unity 6", "Pencil shader", "Survival horror", "Story-driven"],
     controls: "",
     image: "", repo: "", video: "f352O-0ZIik", heavy: true, badge: "IN DEVELOPMENT",
