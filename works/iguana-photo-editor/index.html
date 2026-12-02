@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iguana Photo Editor · Razvan Stancu</title>
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    /* written by tools/add_works.py - edit tools/works/page.html, not this copy */
+    :root { --bg:#0a0e14; --line:#1f2a3a; --text:#e6edf3; --muted:#8b98a9; --accent:#4ade80; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; }
+    body { display: flex; flex-direction: column; }
+    .bar { flex: none; height: 44px; display: flex; align-items: center; gap: 16px; padding: 0 16px;
+           background: rgba(10,14,20,.92); border-bottom: 1px solid var(--line); }
+    .bar a { color: var(--muted); text-decoration: none; font-size: 14px; white-space: nowrap; }
+    .bar a:hover { color: var(--accent); }
+    .bar h1 { margin: 0; font: 400 11px/1.3 "Press Start 2P", monospace; letter-spacing: .5px; color: var(--accent); flex: 1; text-align: center; }
+    .bar .note { color: var(--muted); font-size: 13px; white-space: nowrap; }
+    @media (max-width: 640px) { .bar .note { display: none; } }
+    .stage { flex: 1; min-height: 0; padding: 12px; }
+    .stage > * { height: 100%; width: 100%; }
+    iguana-photo-editor { color-scheme: dark; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <a href="../../#works">← Back to the site</a>
+    <h1>Iguana Photo Editor</h1>
+    <span class="note">Your pictures stay in your browser</span>
+  </div>
+  <div class="stage">
+    <iguana-photo-editor src="landscape.jpg"></iguana-photo-editor>
+    <script src="iguana-operations.js"></script>
+    <script src="iguana-editor.js"></script>
+  </div>
+</body>
+</html>

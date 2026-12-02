@@ -77,6 +77,18 @@ const PARKED = [  {
 ];
 const HIDDEN_REPOS = ["cat-on-a-wire"];
 
+// "Other Works": older projects ported to run in the browser. A card gets "Open in browser" when
+// works/<slug>/work.json exists (copied by tools/add_works.py).
+const WORKS = [
+  {
+    slug: "iguana-photo-editor", title: "Iguana Photo Editor", year: "2010",
+    text: "An online image editor I wrote as a Java applet for my graduation thesis, now ported to plain JavaScript so it runs in today's browsers. Resize, rotate, shear, edge detection, oil painting, colour correction, sepia, anaglyph and more, each one the original algorithm.",
+    tags: ["Java applet", "JavaScript port", "Image processing", "Graduation thesis"],
+    controls: "<b>Options &gt; Load Image</b> opens your own picture · <b>Ctrl+Z</b> undo · drag to select a crop",
+    image: "assets/img/works/iguana-photo-editor.jpg",
+  },
+];
+
 // Shown when the GitHub API cannot be reached (rate limit, offline).
 const REPO_FALLBACK = [
   { name: "dachshund-dash", description: "Mobile/Web game made with a custom local asset generation pipeline", language: "C#" },
@@ -157,6 +169,38 @@ function renderGames() {
   }));
 }
 
+function workHtml(w) {
+  return `
+    <article class="game" id="work-${esc(w.slug)}">
+      <div class="game-shot">
+        <img src="${esc(w.image)}" alt="${esc(w.title)} screenshot" loading="lazy" onerror="this.remove()">
+        <div class="placeholder">${esc(w.title)}</div></div>
+      <div class="game-body">
+        <div class="game-head"><h3>${esc(w.title)}</h3><span class="year">${esc(w.year)}</span></div>
+        <p>${esc(w.text)}</p>
+        <div class="tags">${w.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+        ${w.controls ? `<div class="controls">${w.controls}</div>` : ""}
+        <div class="game-actions">
+          <a class="btn small primary open" href="works/${esc(w.slug)}/" hidden>▶ Open in browser</a>
+        </div>
+      </div>
+    </article>`;
+}
+
+function renderWorks() {
+  const box = document.getElementById("work-list");
+  box.innerHTML = WORKS.map(workHtml).join("");
+  box.querySelectorAll(".game-shot img").forEach((img) => img.addEventListener("load", () => {
+    const ph = img.parentElement.querySelector(".placeholder");
+    if (ph) ph.remove();
+  }));
+  WORKS.forEach((w) => {
+    fetch(`works/${w.slug}/work.json`, { method: "HEAD", cache: "no-store" })
+      .then((r) => { if (r.ok) document.querySelector(`#work-${w.slug} .open`).hidden = false; })
+      .catch(() => {});
+  });
+}
+
 function repoCard(r) {
   const updated = r.pushed_at ? new Date(r.pushed_at).toLocaleDateString("en-GB", { month: "short", year: "numeric" }) : "";
   return `<a class="repo" href="https://github.com/${GITHUB_USER}/${esc(r.name)}" target="_blank" rel="noopener">
@@ -193,6 +237,7 @@ function konami() {
 
 document.getElementById("year").textContent = new Date().getFullYear();
 renderGames();
+renderWorks();
 renderRepos();
 photo();
 konami();
