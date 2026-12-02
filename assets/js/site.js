@@ -43,6 +43,13 @@ const GAMES = [
     heavy: true,
   },
   {
+    slug: "nils-adventure", kind: "prototype", title: "Nil's Adventure", year: "2009",
+    text: "A point-and-click adventure demo I made in 2009 with Adventure Game Studio: hand-drawn rooms, a guitar-shaped inventory and a dog for a boss. Ported to Unity so it plays in the browser, with all 13 rooms of the original, new music and a new ending that makes it finishable.",
+    tags: ["Adventure Game Studio", "Unity port", "Point & click"],
+    controls: "<b>Left click</b> walk, use · <b>Right click</b> look · <b>Tab</b> inventory · <b>Esc</b> menu · <b>F5 / F7</b> save / load",
+    image: "assets/img/games/nils-adventure.jpg", repo: "", video: "",
+  },
+  {
     slug: "bipolar-bear-remastered", title: "Bipolar Bear Remastered", year: "2026",
     text: "A 3D remaster of my 2014 game-jam winner. The bear's mood changes every few seconds and each mood brings a different ability. Same level and physics, every visual and sound remade.",
     tags: ["Unity 6", "Remaster", "Platformer"],
@@ -87,6 +94,13 @@ const WORKS = [
     controls: "<b>Options &gt; Load Image</b> opens your own picture · <b>Ctrl+Z</b> undo · drag to select a crop",
     image: "assets/img/works/iguana-photo-editor.jpg",
   },
+  {
+    slug: "home3d", title: "Home 3D", year: "2026",
+    text: "A 3D twin of my apartment that runs on Windows and Android: walk through the rooms, and every lamp, door, TV, air conditioner and sensor shows its live state from Home Assistant; tap one to switch it. Even the dog keeps its own daily routine. The model is exported from the smart-home dashboard I built, so the two always match.",
+    tags: ["Unity 6", "Home Assistant", "Digital twin", "Windows + Android"],
+    controls: "",
+    image: "assets/img/works/home3d.jpg", poster: "assets/img/works/home3d.jpg", video: "elCnoNg2-Ns",
+  },
 ];
 
 // Shown when the GitHub API cannot be reached (rate limit, offline).
@@ -109,7 +123,7 @@ function shotHtml(g) {
     : (g.heavy ? `<span class="badge">VIDEO</span>` : "");
   if (g.video) {
     return `<button class="game-shot video" data-video="${esc(g.video)}" aria-label="Play the ${esc(g.title)} video">
-      <img src="https://i.ytimg.com/vi/${esc(g.video)}/hqdefault.jpg" alt="${esc(g.title)} video" loading="lazy">
+      <img src="${g.poster ? esc(g.poster) : `https://i.ytimg.com/vi/${esc(g.video)}/hqdefault.jpg`}" alt="${esc(g.title)} video" loading="lazy">
       <span class="play-icon" aria-hidden="true">▶</span>${badge}</button>`;
   }
   return `<div class="game-shot">
@@ -154,7 +168,11 @@ function renderGames() {
       .catch(() => {});
   });
 
-  // videos: swap the thumbnail for the player on click
+  bindVideos(list);
+}
+
+// videos: swap the thumbnail for the player on click
+function bindVideos(list) {
   list.querySelectorAll(".game-shot.video").forEach((btn) => btn.addEventListener("click", () => {
     const id = btn.dataset.video;
     const frame = document.createElement("iframe");
@@ -172,16 +190,16 @@ function renderGames() {
 function workHtml(w) {
   return `
     <article class="game" id="work-${esc(w.slug)}">
-      <div class="game-shot">
-        <img src="${esc(w.image)}" alt="${esc(w.title)} screenshot" loading="lazy" onerror="this.remove()">
-        <div class="placeholder">${esc(w.title)}</div></div>
+      ${shotHtml(w)}
       <div class="game-body">
         <div class="game-head"><h3>${esc(w.title)}</h3><span class="year">${esc(w.year)}</span></div>
         <p>${esc(w.text)}</p>
         <div class="tags">${w.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
         ${w.controls ? `<div class="controls">${w.controls}</div>` : ""}
         <div class="game-actions">
-          <a class="btn small primary open" href="works/${esc(w.slug)}/" hidden>▶ Open in browser</a>
+          ${w.video ? "" : `<a class="btn small primary open" href="works/${esc(w.slug)}/" hidden>▶ Open in browser</a>`}
+          ${w.video ? `<a class="btn small" href="https://youtu.be/${esc(w.video)}" target="_blank" rel="noopener">YouTube</a>` : ""}
+          ${w.note ? `<span class="note">${esc(w.note)}</span>` : ""}
         </div>
       </div>
     </article>`;
@@ -194,7 +212,8 @@ function renderWorks() {
     const ph = img.parentElement.querySelector(".placeholder");
     if (ph) ph.remove();
   }));
-  WORKS.forEach((w) => {
+  bindVideos(box);
+  WORKS.filter((w) => !w.video && !w.note).forEach((w) => {
     fetch(`works/${w.slug}/work.json`, { method: "HEAD", cache: "no-store" })
       .then((r) => { if (r.ok) document.querySelector(`#work-${w.slug} .open`).hidden = false; })
       .catch(() => {});
