@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Dachshund Dash · Razvan Stancu</title>
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#0a0e14; --surface:#111723; --line:#1f2a3a; --text:#e6edf3; --muted:#8b98a9; --accent:#4ade80; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; overflow: hidden; }
+    .bar { position: fixed; inset: 0 0 auto 0; height: 44px; display: flex; align-items: center; gap: 16px; padding: 0 16px;
+           background: rgba(10,14,20,.92); border-bottom: 1px solid var(--line); z-index: 2; }
+    .bar a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .bar a:hover { color: var(--accent); }
+    .bar h1 { margin: 0; font: 400 11px/1 "Press Start 2P", monospace; letter-spacing: .5px; color: var(--accent); flex: 1; text-align: center; }
+    .bar button { background: none; border: 1px solid var(--line); color: var(--text); border-radius: 6px; padding: 6px 10px; font-size: 13px; cursor: pointer; }
+    .bar button:hover { border-color: var(--accent); color: var(--accent); }
+    /* the game keeps its own aspect ratio (Player Settings default size, set per game by tools/build_games.py):
+       as large as fits, centred, bars around it; fullscreen does the same on the whole screen */
+    #stage { position: fixed; inset: 44px 0 0 0; display: flex; align-items: center; justify-content: center; background: var(--bg); }
+    #stage:fullscreen { inset: 0; background: #000; }
+    #unity-canvas {
+      display: block; background: #000; aspect-ratio: 1280 / 720;
+      width: min(100%, calc((100vh - 44px) * 1280 / 720)); height: auto;
+      box-shadow: 0 0 0 1px var(--line), 0 20px 60px rgba(0,0,0,.5);
+    }
+    #stage:fullscreen #unity-canvas { width: min(100vw, calc(100vh * 1280 / 720)); box-shadow: none; }
+    #loading { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    #loading .label { font: 400 12px/1 "Press Start 2P", monospace; color: var(--accent); }
+    #loading .track { width: 260px; height: 18px; border: 2px solid var(--accent); padding: 2px; }
+    #loading .fill { height: 100%; width: 0; background: repeating-linear-gradient(90deg, var(--accent) 0 10px, transparent 10px 12px); transition: width .2s; }
+    #loading .hint { color: var(--muted); font-size: 13px; }
+    /* browsers keep sound and video muted until the visitor interacts: one click starts the game */
+    #start { position: absolute; display: none; flex-direction: column; align-items: center; gap: 14px; cursor: pointer;
+             background: none; border: 0; color: var(--text); font: inherit; }
+    #start .go { font: 400 14px/1 "Press Start 2P", monospace; color: #062312; background: var(--accent); padding: 18px 22px;
+                 box-shadow: 5px 5px 0 #1f7a45; animation: pulse 1.2s ease-in-out infinite; }
+    #start .sub { color: var(--muted); font-size: 13px; }
+    @keyframes pulse { 50% { transform: scale(1.06); } }
+    #error { position: absolute; max-width: 520px; padding: 20px; background: var(--surface); border: 1px solid #f87171; border-radius: 10px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <a href="../../#games">← Back to the site</a>
+    <h1>Dachshund Dash</h1>
+    <button id="fs" title="Fullscreen">⛶ Fullscreen</button>
+  </div>
+  <div id="stage">
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div id="loading">
+      <div class="label">LOADING <span id="pct">0</span>%</div>
+      <div class="track"><div class="fill" id="fill"></div></div>
+      <div class="hint">First load downloads the game; next time it starts from the cache.</div>
+    </div>
+    <button id="start" aria-label="Click to play"><span class="go">▶ CLICK TO PLAY</span><span class="sub">or press any key</span></button>
+    <div id="error"></div>
+  </div>
+  <script>
+    var buildUrl = "Build";
+    var loaderUrl = buildUrl + "/dachshund-dash.loader.js";
+    var config = {
+      arguments: [],
+      dataUrl: buildUrl + "/dachshund-dash.data.unityweb",
+      frameworkUrl: buildUrl + "/dachshund-dash.framework.js.unityweb",
+      codeUrl: buildUrl + "/dachshund-dash.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "Razvan",
+      productName: "Dachshund Dash",
+      productVersion: "0.1.0",
+    };
+    var canvas = document.querySelector("#unity-canvas");
+    var instance = null;
+    function showError(msg) {
+      var e = document.querySelector("#error");
+      e.style.display = "block";
+      e.textContent = "This game could not start in this browser: " + msg;
+      document.querySelector("#loading").style.display = "none";
+    }
+    var script = document.createElement("script");
+    script.src = loaderUrl;
+    script.onload = function () {
+      createUnityInstance(canvas, config, function (p) {
+        var v = Math.round(p * 100);
+        document.querySelector("#pct").textContent = v;
+        document.querySelector("#fill").style.width = v + "%";
+      }).then(function (u) {
+        instance = u;
+        document.querySelector("#loading").style.display = "none";
+        var start = document.querySelector("#start");
+        start.style.display = "flex";
+        function go() {
+          start.style.display = "none";
+          document.body.dataset.started = "1";
+          window.removeEventListener("keydown", go);
+          canvas.focus();
+        }
+        start.addEventListener("click", go);
+        window.addEventListener("keydown", go);
+      }).catch(function (m) { showError(m); });
+    };
+    script.onerror = function () { showError("the game files are missing."); };
+    document.body.appendChild(script);
+    // fullscreen on the stage (not Unity's own, which stretches the canvas to the screen) keeps the aspect ratio
+    document.querySelector("#fs").onclick = function () {
+      var st = document.querySelector("#stage");
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (st.requestFullscreen) st.requestFullscreen().then(function () { canvas.focus(); });
+    };
+  </script>
+</body>
+</html>

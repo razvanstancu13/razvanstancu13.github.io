@@ -1,0 +1,198 @@
+// Razvan Stancu - personal site. Renders the game cards and the GitHub repositories.
+// A game card gets "Play in browser" when games/<slug>/build.json exists (made by tools/build_games.py), and an
+// embedded video when it has a YouTube id (the player loads only on click, from youtube-nocookie.com).
+
+const GITHUB_USER = "razvanstancu13";
+
+const GAMES = [
+  {
+    slug: "dachshund-dash", title: "Dachshund Dash", year: "2026",
+    text: "Side-view 3D endless runner: a black & tan dachshund dashing through night streets, alleys and backyards. Every model, texture and sound was generated with my local asset pipeline.",
+    tags: ["Unity 6", "URP", "Mobile + Web", "Procedural assets"],
+    controls: "<b>Arrows</b> jump, crouch, change lane · <b>Esc</b> pause · <b>Tab</b> camera",
+    image: "assets/img/games/dachshund-dash.jpg", repo: "dachshund-dash", video: "",
+  },
+  {
+    slug: "the-stillness", title: "The Stillness", year: "In development",
+    text: "Isometric survival-horror in a northern forest: a grieving man, his late wife's dog and a village that keeps a secret. Fishing, farming and foraging by day; dread by night. Drawn in a hand-made pencil style, and it never confirms what is real.",
+    tags: ["Unity 6", "Pencil shader", "Survival horror", "Story-driven"],
+    controls: "",
+    image: "", repo: "", video: "f352O-0ZIik", heavy: true, badge: "IN DEVELOPMENT",
+  },
+  {
+    slug: "clearings", kind: "prototype", title: "Clearings", year: "2026",
+    text: "Outdoor adventure through forest levels, with treasure and danger waiting in the clearings. Built on NoAsset, my framework where every mesh, texture, sound, effect and level is generated at runtime from code and data, with no imported assets at all.",
+    tags: ["Unity 6", "NoAsset framework", "Procedural", "Adventure"],
+    controls: "",
+    image: "", repo: "", video: "T_CNysp-uyo", heavy: true,
+  },
+  {
+    slug: "great-heist-auto", kind: "prototype", title: "Great Heist Auto", year: "2026",
+    text: "Realistic third-person arena shooter with driving, in a procedurally built city. Every model, texture, sound, music track and the menu video comes from my local asset generation pipeline.",
+    tags: ["Unity 6", "URP", "Procedural city", "Vehicles"],
+    controls: "",
+    image: "assets/img/games/great-heist-auto.jpg", repo: "great-heist-auto", video: "VmeGnhYK64s",
+    heavy: true,
+  },
+  {
+    slug: "battle-blood", kind: "prototype", title: "Battle Blood", year: "2026",
+    text: "Realistic medieval battle: 400 against 400 on new ground every time. Command the blue army from above, or drop into the fight as any one of its soldiers.",
+    tags: ["Unity 6", "URP", "Large-scale AI", "Playables animation"],
+    controls: "",
+    image: "assets/img/games/battle-blood.jpg", repo: "battle-blood", video: "xMJvIb8ozG0",
+    heavy: true,
+  },
+  {
+    slug: "bipolar-bear-remastered", title: "Bipolar Bear Remastered", year: "2026",
+    text: "A 3D remaster of my 2014 game-jam winner. The bear's mood changes every few seconds and each mood brings a different ability. Same level and physics, every visual and sound remade.",
+    tags: ["Unity 6", "Remaster", "Platformer"],
+    controls: "<b>A / D</b> walk · <b>W</b> jump · <b>Space</b> mood ability · <b>Enter</b> pill · <b>Ctrl</b> pill ability",
+    image: "assets/img/games/bipolar-bear-remastered.jpg", repo: "bipolar-bear-remastered", video: "",
+  },
+  {
+    slug: "bipolar-bear", title: "Bipolar Bear", year: "2014",
+    text: "Grand prize winner at the Ubisoft Bucharest Game Jam 2014: a 2D platformer made in 27 hours by a team of three: a game designer, a graphic designer and me as the programmer.",
+    tags: ["Unity", "Game jam", "2D platformer"],
+    controls: "<b>A / D</b> walk · <b>W</b> jump · <b>Space</b> mood ability · <b>Enter</b> pill · <b>Ctrl</b> pill ability",
+    image: "assets/img/games/bipolar-bear.jpg", repo: "bipolar-bear", video: "", award: "GRAND PRIZE",
+  },
+  {
+    slug: "twis-time", title: "TwisTime", year: "2012",
+    text: "A mobile game from 2012, restored to run on today's Unity.",
+    tags: ["Unity", "Mobile", "Touch"],
+    controls: "<b>Mouse / touch</b>",
+    image: "assets/img/games/twis-time.jpg", repo: "twis-time", video: "",
+  },
+];
+
+// Parked until it is more polished (Razvan, 2026-12-02): move back into GAMES, un-hide the repo, rebuild with
+// tools/build_games.py cat-on-a-wire (enable it there) and remake its card image.
+const PARKED = [  {
+    slug: "cat-on-a-wire", kind: "prototype", title: "Cat on a Wire", year: "2016",
+    text: "Game-jam platformer about a cat keeping its balance on a wire high above the city.",
+    tags: ["Unity", "Game jam", "2D"],
+    controls: "<b>A / D</b> move · <b>W</b> jump · <b>P / L</b> balance · <b>Space</b> action",
+    image: "assets/img/games/cat-on-a-wire.jpg", repo: "cat-on-a-wire", video: "",
+  }
+];
+const HIDDEN_REPOS = ["cat-on-a-wire"];
+
+// Shown when the GitHub API cannot be reached (rate limit, offline).
+const REPO_FALLBACK = [
+  { name: "dachshund-dash", description: "Mobile/Web game made with a custom local asset generation pipeline", language: "C#" },
+  { name: "great-heist-auto", description: "1st/3rd person Action/Driving game made using local asset generation pipeline", language: "C#" },
+  { name: "battle-blood", description: "Medieval Action/RTS game made using local asset generation pipeline", language: "C#" },
+  { name: "bipolar-bear-remastered", description: "3D remaster of Bipolar Bear using custom local asset generation pipeline", language: "C#" },
+  { name: "zha-custom-quirks", description: "Quirks for devices i couldn't find anywhere else", language: "Python" },
+  { name: "bipolar-bear", description: "Winner of grand prize at Ubisoft Bucharest Game Jam 2014", language: "C#" },
+  { name: "twis-time", description: "mobile game developed in 2012", language: "C#" },
+  { name: "Unity3dUtils", description: "Extensions & Utility functions for Unity3d", language: "C#" },
+];
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function shotHtml(g) {
+  const badge = g.award ? `<span class="badge award">★ ${esc(g.award)}</span>`
+    : g.badge ? `<span class="badge">${esc(g.badge)}</span>`
+    : (g.heavy ? `<span class="badge">VIDEO</span>` : "");
+  if (g.video) {
+    return `<button class="game-shot video" data-video="${esc(g.video)}" aria-label="Play the ${esc(g.title)} video">
+      <img src="https://i.ytimg.com/vi/${esc(g.video)}/hqdefault.jpg" alt="${esc(g.title)} video" loading="lazy">
+      <span class="play-icon" aria-hidden="true">▶</span>${badge}</button>`;
+  }
+  return `<div class="game-shot">
+    <img src="${esc(g.image)}" alt="${esc(g.title)} screenshot" loading="lazy" onerror="this.remove()">
+    <div class="placeholder">${esc(g.title)}</div>${badge}</div>`;
+}
+
+function cardHtml(g) {
+  return `
+    <article class="game" id="game-${esc(g.slug)}">
+      ${shotHtml(g)}
+      <div class="game-body">
+        <div class="game-head"><h3>${esc(g.title)}</h3><span class="year">${esc(g.year)}</span></div>
+        <p>${esc(g.text)}</p>
+        <div class="tags">${g.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+        ${g.controls ? `<div class="controls">${g.controls}</div>` : ""}
+        <div class="game-actions">
+          <a class="btn small primary play" href="games/${esc(g.slug)}/" hidden>▶ Play in browser</a>
+          ${g.repo ? `<a class="btn small" href="https://github.com/${GITHUB_USER}/${esc(g.repo)}" target="_blank" rel="noopener">Source code</a>` : ""}
+          ${g.video ? `<a class="btn small" href="https://youtu.be/${esc(g.video)}" target="_blank" rel="noopener">YouTube</a>` : ""}
+          ${g.heavy && !g.video ? `<span class="note">Desktop game - video coming</span>` : ""}
+        </div>
+      </div>
+    </article>`;
+}
+
+function renderGames() {
+  document.getElementById("game-list").innerHTML = GAMES.filter((g) => g.kind !== "prototype").map(cardHtml).join("");
+  document.getElementById("prototype-list").innerHTML = GAMES.filter((g) => g.kind === "prototype").map(cardHtml).join("");
+  const list = document.getElementById("games");
+
+  // the placeholder hides behind a real screenshot once it loads
+  list.querySelectorAll(".game-shot img").forEach((img) => img.addEventListener("load", () => {
+    const ph = img.parentElement.querySelector(".placeholder");
+    if (ph) ph.remove();
+  }));
+
+  // "Play" only where a build was published
+  GAMES.forEach((g) => {
+    fetch(`games/${g.slug}/build.json`, { method: "HEAD", cache: "no-store" })
+      .then((r) => { if (r.ok) document.querySelector(`#game-${g.slug} .play`).hidden = false; })
+      .catch(() => {});
+  });
+
+  // videos: swap the thumbnail for the player on click
+  list.querySelectorAll(".game-shot.video").forEach((btn) => btn.addEventListener("click", () => {
+    const id = btn.dataset.video;
+    const frame = document.createElement("iframe");
+    frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
+    frame.title = btn.getAttribute("aria-label");
+    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    frame.allowFullscreen = true;
+    const box = document.createElement("div");
+    box.className = "game-shot";
+    box.appendChild(frame);
+    btn.replaceWith(box);
+  }));
+}
+
+function repoCard(r) {
+  const updated = r.pushed_at ? new Date(r.pushed_at).toLocaleDateString("en-GB", { month: "short", year: "numeric" }) : "";
+  return `<a class="repo" href="https://github.com/${GITHUB_USER}/${esc(r.name)}" target="_blank" rel="noopener">
+    <strong>${esc(r.name)}</strong>
+    <p>${esc(r.description || "")}</p>
+    <div class="meta">${r.language ? `<span class="lang">${esc(r.language)}</span>` : ""}${updated ? `<span>Updated ${updated}</span>` : ""}</div>
+  </a>`;
+}
+
+function renderRepos() {
+  const box = document.getElementById("repo-list");
+  const show = (repos) => { box.innerHTML = repos.map(repoCard).join(""); };
+  fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=pushed`)
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((repos) => show(repos.filter((r) => !r.fork && r.name !== `${GITHUB_USER}.github.io` && !HIDDEN_REPOS.includes(r.name))))
+    .catch(() => show(REPO_FALLBACK));
+}
+
+function photo() {
+  // assets/img/photo.jpg (pencil portrait in The Stillness style, made with LAGP) replaces the RS monogram
+  const img = new Image();
+  img.onload = () => { const a = document.querySelector(".avatar"); a.innerHTML = ""; img.alt = "Razvan Stancu"; a.appendChild(img); };
+  img.src = "assets/img/photo.jpg";
+}
+
+function konami() {
+  const code = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+  let pos = 0;
+  window.addEventListener("keydown", (e) => {
+    pos = e.key === code[pos] ? pos + 1 : (e.key === code[0] ? 1 : 0);
+    if (pos === code.length) { document.body.classList.toggle("party"); pos = 0; }
+  });
+}
+
+document.getElementById("year").textContent = new Date().getFullYear();
+renderGames();
+renderRepos();
+photo();
+konami();

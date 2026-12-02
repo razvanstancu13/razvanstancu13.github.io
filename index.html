@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Razvan Stancu · Software developer, games</title>
+  <meta name="description" content="Razvan Stancu - experienced and versatile software developer with a strong background in mobile games and game engines. Playable Unity games, projects and resume.">
+  <meta property="og:title" content="Razvan Stancu · Software developer, games">
+  <meta property="og:description" content="Mobile games, game engines and playable Unity projects.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://razvanstancu13.github.io/">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="Home"><span class="brand-mark">RS</span><span class="brand-name">Razvan Stancu</span></a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#games">Games</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#code">Code</a>
+      <a href="#resume">Resume</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="pixel-label"><span class="blink">▶</span> PLAYER ONE · SOFTWARE DEVELOPER</p>
+        <h1>Razvan Stancu</h1>
+        <p class="lead">Experienced and versatile software developer with a strong background in mobile games and game engines.</p>
+        <div class="actions">
+          <a class="btn primary" href="#games">Play my games</a>
+          <a class="btn" href="https://www.linkedin.com/in/razvan-valeriu-stancu-24668b33" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/razvanstancu13" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <div class="hero-card" aria-hidden="true">
+        <div class="avatar"><span>RS</span></div>
+        <dl class="stats">
+          <div><dt>LVL</dt><dd>Making games since 2009</dd></div>
+          <div><dt>XP</dt><dd>Mobile · Unity · Engines · Image processing · Rendering</dd></div>
+          <div><dt>★</dt><dd>Grand prize, Ubisoft Bucharest Game Jam</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <h2 class="section-title"><span class="pixel-num">01</span> About</h2>
+      <div class="about-grid">
+        <article class="tile">
+          <h3>Mobile games</h3>
+          <p>Games for phones: TwisTime, shipped in 2012, and today Dachshund Dash, an endless runner that plays on Android and in the browser.</p>
+        </article>
+        <article class="tile">
+          <h3>Game engines</h3>
+          <p>Deep work inside the engine: tooling, procedural content, physics, animation systems and build pipelines, mostly in Unity and C#.</p>
+        </article>
+        <article class="tile">
+          <h3>Game jams</h3>
+          <p>Grand prize at the Ubisoft Bucharest Game Jam 2014 with <em>Bipolar Bear</em>, a platformer made in 27 hours by a team of three, where I was the programmer.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="games" class="section">
+      <h2 class="section-title"><span class="pixel-num">02</span> Games and Prototypes</h2>
+      <p class="section-lead">The smaller ones play right here in the browser (best on a computer with a keyboard; the first load downloads the game). The big ones are shown in videos.</p>
+      <h3 class="group-title">Games</h3>
+      <div class="games" id="game-list"></div>
+      <h3 class="group-title">Prototypes</h3>
+      <div class="games" id="prototype-list"></div>
+    </section>
+
+    <section id="architecture" class="section">
+      <h2 class="section-title"><span class="pixel-num">03</span> Architecture</h2>
+      <p class="section-lead">The systems behind the games, and the house: three things I designed and run end to end.</p>
+
+      <article class="system tile" id="arch-lagp">
+        <header class="system-head">
+          <p class="pixel-label">SYSTEM 01 · CONTENT PIPELINE</p>
+          <h3>LAGP · Local Asset Generation Pipeline</h3>
+          <p>An offline studio on a single laptop GPU (8 GB): from a text prompt or a reference picture to finished,
+            game-ready assets. Characters, animals, vehicles and props come out rigged and animated; images, tileable
+            textures, sprite sheets, sound effects, music and short cutscene videos use the same commands, a web UI or the
+            command line. Every stage is generic, tested on humanoids, four-legged animals, vehicles and objects with
+            moving parts, and frozen into numbered releases.</p>
+        </header>
+        <div class="flow" aria-label="LAGP pipeline">
+          <div class="node in">Prompt or<br>reference image</div><span class="arrow">→</span>
+          <div class="node">Concept<br><small>FLUX</small></div><span class="arrow">→</span>
+          <div class="node">3D shape<br><small>image-to-3D</small></div><span class="arrow">→</span>
+          <div class="node">Clean &amp; sculpt<br><small>Blender</small></div><span class="arrow">→</span>
+          <div class="node">Texture &amp; paint</div><span class="arrow">→</span>
+          <div class="node">Rig + animations<br><small>578-clip library</small></div><span class="arrow">→</span>
+          <div class="node out">Game-ready<br>GLB / FBX</div>
+        </div>
+        <div class="flow side" aria-label="LAGP other outputs">
+          <span class="flow-label">Also:</span>
+          <div class="node small-node">Images &amp; textures</div>
+          <div class="node small-node">Sprite sheets</div>
+          <div class="node small-node">Sound effects</div>
+          <div class="node small-node">Music</div>
+          <div class="node small-node">Video shots</div>
+        </div>
+        <ul class="facts">
+          <li><b>Runs offline</b> on one ComfyUI engine, with Blender for geometry, rigging and sprites</li>
+          <li><b>Licences tracked per model:</b> models that exclude commercial use or the EU are left out</li>
+          <li><b>Used to make</b> Dachshund Dash, Battle Blood, Great Heist Auto and Bipolar Bear Remastered</li>
+        </ul>
+      </article>
+
+      <article class="system tile" id="arch-noasset">
+        <header class="system-head">
+          <p class="pixel-label">SYSTEM 02 · ENGINE FRAMEWORK</p>
+          <h3>NoAsset · a Unity framework with no imported assets</h3>
+          <p>Every mesh, texture, material, sound, music track, voice, font, UI element, effect, creature, building and
+            level is generated at runtime from C# code and JSON data. Generators build the raw assets; on top of them,
+            <em>families</em> are rulebooks for whole kinds of things (humanoids, quadrupeds, cars, trees, houses, dungeons),
+            and <em>styles</em> render the same world photoreal, toon, low-poly or pixel-3D. Generated models can be
+            exported as FBX / GLB with textures, rig and clips for other engines.</p>
+        </header>
+        <div class="flow" aria-label="NoAsset architecture">
+          <div class="node in">JSON content<br>+ seed</div><span class="arrow">→</span>
+          <div class="node">Generators<br><small>mesh · texture · audio · animation</small></div><span class="arrow">→</span>
+          <div class="node">Families<br><small>creatures · vehicles · plants · buildings</small></div><span class="arrow">→</span>
+          <div class="node">Styles<br><small>photoreal · toon · low-poly · pixel</small></div><span class="arrow">→</span>
+          <div class="node out">Playable world<br><small>or FBX / GLB export</small></div>
+        </div>
+        <ul class="facts">
+          <li><b>Deterministic:</b> the same seed always builds the same level</li>
+          <li><b>Certified with 500-seed runs</b> and playtest bots that play generated levels in the real player</li>
+          <li><b>Powers</b> Clearings, and The Stillness' world</li>
+        </ul>
+      </article>
+
+      <article class="system tile" id="arch-home">
+        <header class="system-head">
+          <p class="pixel-label">SYSTEM 03 · SMART HOME</p>
+          <h3>Home Assistant + a self-hosted mini PC</h3>
+          <p>The whole apartment is automated: Home Assistant handles the devices and automations, and a small Linux
+            server runs everything around it in containers. A Romanian voice assistant answers by voice and in the
+            family chat, with a local language model and custom tools. Most devices are controlled locally, and there are
+            no open ports: remote access goes only through encrypted tunnels.</p>
+        </header>
+        <div class="flow" aria-label="Smart home architecture">
+          <div class="node in">Devices<br><small>Zigbee · Wi-Fi · Bluetooth</small></div><span class="arrow">↔</span>
+          <div class="node">Home Assistant<br><small>automations · dashboards</small></div><span class="arrow">↔</span>
+          <div class="node">Mini PC · Docker<br><small>LLM · music · photos · DNS · monitoring</small></div><span class="arrow">↔</span>
+          <div class="node out">People<br><small>voice · phone app · chat</small></div>
+        </div>
+        <dl class="stats-row">
+          <div><dt>206</dt><dd>devices</dd></div>
+          <div><dt>57</dt><dd>Zigbee devices</dd></div>
+          <div><dt>48</dt><dd>automations</dd></div>
+          <div><dt>24</dt><dd>containers</dd></div>
+        </dl>
+        <ul class="facts">
+          <li><b>Voice assistant:</b> speech-to-text, a local LLM with tools (weather, news, music, TV, devices) and text-to-speech, all on-premises</li>
+          <li><b>Multi-room music</b>, a self-hosted photo library on a mirrored disk pair, network-wide ad blocking</li>
+          <li><b>Resilient:</b> UPS with automatic power-on, health checks and alerts, nightly backups, scripted maintenance</li>
+          <li><b>3D twin:</b> a Unity model of the home showing lights, people and devices live</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="code" class="section">
+      <h2 class="section-title"><span class="pixel-num">04</span> Code</h2>
+      <p class="section-lead">Public repositories on <a href="https://github.com/razvanstancu13" target="_blank" rel="noopener">GitHub</a>, newest first.</p>
+      <div class="repos" id="repo-list"></div>
+    </section>
+
+    <section id="resume" class="section">
+      <h2 class="section-title"><span class="pixel-num">05</span> Resume</h2>
+      <div class="resume tile">
+        <div>
+          <h3>Experience, skills and education</h3>
+          <p>My full professional history is on LinkedIn.</p>
+        </div>
+        <a class="btn primary" href="https://www.linkedin.com/in/razvan-valeriu-stancu-24668b33" target="_blank" rel="noopener">View on LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year">2026</span> Razvan Stancu</span>
+    <span class="muted">Hand-made HTML · games built with Unity WebGL</span>
+    <span class="hint" title="↑ ↑ ↓ ↓ ← → ← → B A">PRESS START</span>
+  </footer>
+
+  <script src="assets/js/site.js"></script>
+</body>
+</html>
